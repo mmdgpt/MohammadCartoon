@@ -14,9 +14,7 @@ import {
   MapPin,
   MessageCircle,
   FileSpreadsheet,
-  SlidersHorizontal,
   Layers,
-  Image as ImageIcon,
   Package,
   X,
 } from 'lucide-react';
@@ -32,14 +30,12 @@ import {
   buildPdfCatalogManifest,
   getGroupById,
   getProductById,
-  getAdjacentProducts,
   toPersianDigits,
 } from '../data/catalogData';
 import {
   CatalogCustomState,
   loadCatalogState,
 } from '../data/catalogStore';
-import { ProductDiagram } from './ProductDiagram';
 
 interface PrintHeaderProps {
   menuHref?: string;
@@ -63,10 +59,11 @@ const PrintInternalHeader: React.FC<PrintHeaderProps> = ({ menuHref, backHref })
 
       <a
         href={backHref}
-        aria-label="بازگشت"
-        className="w-9 h-9 rounded-xl bg-white border border-[#E5DEC9] flex items-center justify-center text-[#92400E]"
+        aria-label="برگشت"
+        className="h-9 px-4 min-w-[92px] rounded-xl bg-white border border-[#E5DEC9] flex items-center justify-center gap-1.5 text-[#92400E] text-xs font-extrabold whitespace-nowrap"
       >
-        <CornerUpLeft className="w-4 h-4" />
+        <span>برگشت</span>
+        <CornerUpLeft className="w-4 h-4 shrink-0" />
       </a>
     </div>
   );
@@ -145,7 +142,7 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
 
                 <div className="my-auto space-y-4 pt-2">
                   <div className="text-center space-y-1.5 px-2">
-                    <h2 className="text-2xl font-black text-[#1C1917] leading-snug">
+                    <h2 className="text-[31px] font-black text-[#1C1917] leading-snug">
                       {cover.heroTitle}
                     </h2>
                   </div>
@@ -157,7 +154,7 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                       className="w-full h-full object-cover object-center"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#FAF8F3]/85 via-transparent to-transparent" />
-                    <div className="absolute bottom-2.5 right-3 left-3 flex items-center justify-between text-[11px] font-semibold text-[#78350F]">
+                    <div className="absolute bottom-2.5 right-3 left-3 flex items-center justify-between text-[14.5px] font-semibold text-[#78350F]">
                       <span className="bg-white/95 px-2.5 py-1 rounded-lg border border-[#E5DEC9]">
                         {cover.badgeRight}
                       </span>
@@ -174,7 +171,7 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                         return (
                           <div
                             key={idx}
-                            className="flex items-center gap-2 bg-white border border-[#E5DEC9] rounded-xl px-3 py-2.5 text-xs font-semibold text-[#292524]"
+                            className="flex items-center gap-2 bg-white border border-[#E5DEC9] rounded-xl px-3 py-2.5 text-[15.5px] font-semibold text-[#292524]"
                           >
                             <IconComp className="w-4 h-4 text-[#B45309] shrink-0" />
                             <span className="truncate">{featText}</span>
@@ -187,7 +184,7 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                   <div className="space-y-2.5 pt-1">
                     <a
                       href={hrefFor('#/menu')}
-                      className="w-full relative flex items-center justify-center py-3.5 px-6 bg-gradient-to-l from-[#B45309] via-[#C25E0E] to-[#92400E] text-white font-extrabold text-base rounded-full"
+                      className="w-full relative flex items-center justify-center py-3.5 px-6 bg-gradient-to-l from-[#B45309] via-[#C25E0E] to-[#92400E] text-white font-extrabold text-[21px] rounded-full"
                     >
                       <span>{cover.startButtonText}</span>
                       <span className="absolute left-2 w-9 h-9 rounded-full bg-[#1C1917]/20 flex items-center justify-center">
@@ -198,14 +195,14 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                     <div className="grid grid-cols-2 gap-2.5">
                       <a
                         href={hrefFor('#/about')}
-                        className="flex items-center justify-center gap-2 py-3 px-4 bg-white border border-[#E2D8C5] rounded-2xl text-xs font-bold text-[#1C1917]"
+                        className="flex items-center justify-center gap-2 py-3 px-4 bg-white border border-[#E2D8C5] rounded-2xl text-[15.5px] font-bold text-[#1C1917]"
                       >
                         <Building2 className="w-4 h-4 text-[#B45309]" />
                         <span>{cover.aboutButtonText}</span>
                       </a>
                       <a
                         href={hrefFor('#/contact')}
-                        className="flex items-center justify-center gap-2 py-3 px-4 bg-white border border-[#E2D8C5] rounded-2xl text-xs font-bold text-[#1C1917]"
+                        className="flex items-center justify-center gap-2 py-3 px-4 bg-white border border-[#E2D8C5] rounded-2xl text-[15.5px] font-bold text-[#1C1917]"
                       >
                         <Phone className="w-4 h-4 text-[#B45309]" />
                         <span>{cover.contactButtonText}</span>
@@ -215,7 +212,7 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                 </div>
 
                 <div className="pt-2 text-center space-y-1">
-                  <p className="text-[11px] text-[#78716C]">{cover.copyrightText}</p>
+                  <p className="text-[14px] text-[#78716C]">{cover.copyrightText}</p>
                 </div>
               </section>
             )}
@@ -248,7 +245,7 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                           <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center">
                             <Building2 className="w-5 h-5" />
                           </div>
-                          <div className="text-base font-extrabold text-[#1C1917]">
+                          <div className="text-[21px] font-extrabold text-[#1C1917]">
                             {menu.aboutLabel}
                           </div>
                         </div>
@@ -265,7 +262,7 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                           <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center">
                             <LayoutGrid className="w-5 h-5" />
                           </div>
-                          <div className="text-base font-extrabold text-[#1C1917]">
+                          <div className="text-[21px] font-extrabold text-[#1C1917]">
                             {menu.productsLabel}
                           </div>
                         </div>
@@ -299,7 +296,7 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                           <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center">
                             <Phone className="w-5 h-5" />
                           </div>
-                          <div className="text-base font-extrabold text-[#1C1917]">
+                          <div className="text-[21px] font-extrabold text-[#1C1917]">
                             {menu.contactLabel}
                           </div>
                         </div>
@@ -505,10 +502,10 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                           <a
                             key={product.id}
                             href={hrefFor(`#/p/${product.id}`)}
-                            className="flex flex-col bg-white border border-[#E5DEC9] rounded-2xl overflow-hidden"
+                            className="h-[148px] flex flex-col bg-white border border-[#E5DEC9] rounded-2xl overflow-hidden"
                           >
-                            <div className="p-1.5 pb-0">
-                              <div className="h-19 w-full rounded-xl overflow-hidden bg-[#F5EFE6] border border-[#EDE6D6]">
+                            <div className="p-1.5 pb-0 shrink-0">
+                              <div className="h-[88px] w-full rounded-xl overflow-hidden bg-[#F5EFE6] border border-[#EDE6D6]">
                                 <img
                                   src={cardMedia.image}
                                   alt={product.name}
@@ -517,12 +514,12 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                               </div>
                             </div>
 
-                            <div className="px-2.5 py-1.5 flex-1 flex flex-col justify-between text-right">
-                              <h3 className="text-[14.5px] font-extrabold text-[#1C1917] leading-snug truncate">
+                            <div className="px-2.5 py-1 flex-1 flex flex-col justify-between text-right">
+                              <h3 className="text-[19px] font-extrabold text-[#1C1917] leading-tight truncate">
                                 {product.name}
                               </h3>
 
-                              <div className="pt-1 flex items-center justify-between text-[10px] font-bold text-[#92400E]">
+                              <div className="pt-0.5 flex items-center justify-between text-[10px] font-bold text-[#92400E]">
                                 <span>{toPersianDigits(visibleVariants.length)} تیپ</span>
                                 <span className="font-mono-tech text-[10px] text-[#78716C]">
                                   {product.technicalCode.split(' ')[0]}
@@ -537,20 +534,13 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
 
                   <div className="px-5 pt-2.5 flex flex-col items-center gap-2.5">
                     <div className="w-full flex items-center justify-between gap-2.5">
-                      {prevEntry ? (
-                        <a
-                          href={hrefFor(prevEntry.routeHash)}
-                          className="w-[217px] h-[40px] shrink-0 rounded-xl bg-[#92400E] border border-[#92400E] text-white text-center font-bold flex items-center justify-center gap-1.5"
-                        >
-                          <ChevronRight className="w-4 h-4 shrink-0" />
-                          <span className="text-[18px]">قبلی</span>
-                        </a>
-                      ) : (
-                        <span className="w-[217px] h-[40px] shrink-0 rounded-xl bg-[#92400E] border border-[#92400E] text-white text-center font-bold flex items-center justify-center gap-1.5">
-                          <ChevronRight className="w-4 h-4 shrink-0" />
-                          <span className="text-[18px]">قبلی</span>
-                        </span>
-                      )}
+                      <a
+                        href={hrefFor(prevEntry ? prevEntry.routeHash : '#/groups/1')}
+                        className="w-[217px] h-[40px] shrink-0 rounded-xl bg-[#92400E] border border-[#92400E] text-white text-center font-bold flex items-center justify-center gap-1.5"
+                      >
+                        <ChevronRight className="w-4 h-4 shrink-0" />
+                        <span className="text-[18px]">قبلی</span>
+                      </a>
 
                       {nextEntry ? (
                         <a
@@ -590,14 +580,9 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                   ? candidateVariant
                   : visibleVariants[0];
               const activeMedia = getVariantEffectiveMedia(product, activeVariant);
-              const { prev, next } = getAdjacentProducts(product.id, products);
               const groupPageRoute = getProductGroupPageRoute(product.id, products);
               const groupHref = hrefFor(groupPageRoute);
               const specModalHref = hrefFor(`#/p/${product.id}?modal=spec`);
-              const diagramHref =
-                target.variantIndex > 0 && activeVariant?.schematicImage
-                  ? hrefFor(`#/p/${product.id}?v=${target.variantIndex}&mode=diagram`)
-                  : hrefFor(`#/p/${product.id}?mode=diagram`);
               const messengerLinks = buildProductMessengerLinks(
                 product,
                 activeVariant?.label || product.name,
@@ -623,80 +608,53 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                   />
 
                   <div className="px-5 space-y-2 flex-1">
-                    <div className="bg-white p-2.5 rounded-3xl border border-[#E5DEC9] h-[320px] flex flex-col justify-between">
-                      <div className="flex items-center justify-between px-1 shrink-0">
-                        <span className="text-[11px] font-mono-tech font-semibold text-[#92400E]">
-                          {product.technicalCode}
-                        </span>
-                        <div className="flex items-center gap-1 bg-[#F5F2EB] p-1 rounded-xl border border-[#E5DEC9]">
-                          <a
-                            href={hrefFor(`#/p/${product.id}?v=${target.variantIndex}`)}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 whitespace-nowrap ${
-                              target.visualMode === 'photo'
-                                ? 'bg-[#92400E] text-white'
-                                : 'text-[#57534E]'
-                            }`}
-                          >
-                            <ImageIcon className="w-3 h-3" />
-                            <span>{productPage.photoTabLabel}</span>
-                          </a>
-                          <a
-                            href={diagramHref}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 whitespace-nowrap ${
-                              target.visualMode === 'diagram'
-                                ? 'bg-[#92400E] text-white'
-                                : 'text-[#57534E]'
-                            }`}
-                          >
-                            <Layers className="w-3 h-3" />
-                            <span>{productPage.diagramTabLabel}</span>
-                          </a>
-                        </div>
-                      </div>
-
-                      {target.visualMode === 'diagram' ? (
-                        <ProductDiagram
-                          diagramType={product.diagramType}
-                          customImage={activeMedia.schematicImage}
-                          enableHoverZoom={false}
-                          className="w-[422px] max-w-full h-[250px] mx-auto shrink-0"
+                    <div className="bg-white p-2.5 rounded-3xl border border-[#E5DEC9]">
+                      <div className="w-[422px] max-w-full h-[200px] mx-auto shrink-0 rounded-2xl overflow-hidden bg-[#F5EFE6]">
+                        <img
+                          src={activeMedia.image}
+                          alt={
+                            activeVariant
+                              ? `${product.name} - ${activeVariant.label}`
+                              : product.name
+                          }
+                          className="w-full h-full object-cover"
                         />
-                      ) : (
-                        <div className="w-[422px] max-w-full h-[250px] mx-auto shrink-0 rounded-2xl overflow-hidden bg-[#F5EFE6]">
-                          <img
-                            src={activeMedia.image}
-                            alt={
-                              activeVariant
-                                ? `${product.name} - ${activeVariant.label}`
-                                : product.name
-                            }
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      )}
+                      </div>
                     </div>
 
-                    <div className="space-y-0.5">
-                      <div className="flex items-center justify-start gap-2 text-xs">
-                        <a href={groupHref} className="text-[#92400E] font-bold">
-                          {product.groupTitle}
-                        </a>
-                        <span className="text-[#A8A29E]" aria-hidden="true">
-                          ·
-                        </span>
-                        <span className="text-[#57534E] text-[11px]">
-                          {product.badgeText}
-                        </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="space-y-0.5 min-w-0 flex-1">
+                        <div className="flex items-center justify-start gap-2 text-xs">
+                          <a href={groupHref} className="text-[#92400E] font-bold truncate">
+                            {product.groupTitle}
+                          </a>
+                          <span className="text-[#A8A29E] shrink-0" aria-hidden="true">
+                            ·
+                          </span>
+                          <span className="text-[#57534E] text-[11px] truncate">
+                            {product.badgeText}
+                          </span>
+                        </div>
+
+                        <h2 className="text-base font-black text-[#1C1917] leading-snug truncate">
+                          {product.name}
+                        </h2>
                       </div>
 
-                      <h2 className="text-base font-black text-[#1C1917] leading-snug">
-                        {product.name}
-                      </h2>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <a
+                          href={specModalHref}
+                          className="py-2 px-3 bg-white border border-[#92400E]/40 rounded-xl text-[11.5px] font-bold text-[#92400E] flex items-center justify-center gap-1.5 whitespace-nowrap"
+                        >
+                          <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" />
+                          <span>{productPage.fullTableButtonText}</span>
+                        </a>
+                      </div>
                     </div>
 
                     {visibleVariants.length > 0 && activeVariant && (
-                      <div className="space-y-1">
-                        <p className="text-[11px] font-semibold text-[#57534E]">
+                      <div className="space-y-1.5">
+                        <p className="text-[12.5px] font-semibold text-[#57534E]">
                           {product.variantPromptLabel} :
                         </p>
                         <div className="grid grid-cols-2 gap-1.5">
@@ -710,18 +668,18 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                               <a
                                 key={variant.id}
                                 href={hrefFor(`#/p/${product.id}?v=${vIdx}`)}
-                                className={`py-1.5 px-2.5 rounded-2xl border text-right block ${
+                                className={`py-2 px-2.5 rounded-2xl border text-right block ${
                                   isSelected
                                     ? 'bg-[#92400E] border-[#92400E] text-white'
                                     : 'bg-white border-[#E2D8C5] text-[#1C1917]'
                                 }`}
                               >
-                                <div className="text-[11.5px] font-extrabold whitespace-nowrap truncate">
+                                <div className="text-[15px] font-extrabold leading-snug whitespace-nowrap truncate">
                                   {variant.label}
                                 </div>
                                 {showSubLabel && (
                                   <div
-                                    className={`text-[10px] whitespace-nowrap truncate ${
+                                    className={`text-[13px] leading-snug whitespace-nowrap truncate ${
                                       isSelected ? 'text-[#FEF3C7]' : 'text-[#78716C]'
                                     }`}
                                   >
@@ -736,78 +694,78 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                     )}
 
                     {activeVariant && showSpecCard && (
-                      <div className="bg-white rounded-3xl border border-[#E5DEC9] border-t-4 border-t-[#B45309] px-3 py-2.5">
-                        <div className="grid grid-cols-2 gap-y-1.5 gap-x-3 text-right">
+                      <div className="bg-white rounded-3xl border border-[#E5DEC9] border-t-4 border-t-[#B45309] px-3.5 py-2.5">
+                        <div className="grid grid-cols-2 gap-y-2 gap-x-3 text-right">
                           {isVariantSpecVisible(activeVariant, 'grammage') && (
                             <div>
-                              <div className="text-[10px] text-[#78716C]">
+                              <div className="text-[13px] text-[#78716C] leading-snug">
                                 {productPage.specLabels.grammage}
                               </div>
-                              <div className="text-[11.5px] font-extrabold text-[#1C1917] tabular-nums">
+                              <div className="text-[15px] font-extrabold text-[#1C1917] tabular-nums leading-snug">
                                 {activeVariant.specs.grammage}
                               </div>
                             </div>
                           )}
                           {isVariantSpecVisible(activeVariant, 'thickness') && (
                             <div>
-                              <div className="text-[10px] text-[#78716C]">
+                              <div className="text-[13px] text-[#78716C] leading-snug">
                                 {productPage.specLabels.thickness}
                               </div>
-                              <div className="text-[11.5px] font-extrabold text-[#1C1917] tabular-nums">
+                              <div className="text-[15px] font-extrabold text-[#1C1917] tabular-nums leading-snug">
                                 {activeVariant.specs.thickness}
                               </div>
                             </div>
                           )}
                           {isVariantSpecVisible(activeVariant, 'weightCapacity') && (
                             <div>
-                              <div className="text-[10px] text-[#78716C]">
+                              <div className="text-[13px] text-[#78716C] leading-snug">
                                 {productPage.specLabels.weightCapacity}
                               </div>
-                              <div className="text-[11.5px] font-extrabold text-[#92400E] tabular-nums">
+                              <div className="text-[15px] font-extrabold text-[#92400E] tabular-nums leading-snug">
                                 {activeVariant.specs.weightCapacity}
                               </div>
                             </div>
                           )}
                           {isVariantSpecVisible(activeVariant, 'dimensions') && (
                             <div>
-                              <div className="text-[10px] text-[#78716C]">
+                              <div className="text-[13px] text-[#78716C] leading-snug">
                                 {productPage.specLabels.dimensions}
                               </div>
-                              <div className="text-[11.5px] font-extrabold text-[#1C1917] tabular-nums">
+                              <div className="text-[15px] font-extrabold text-[#1C1917] tabular-nums leading-snug">
                                 {activeVariant.specs.dimensions}
                               </div>
                             </div>
                           )}
                           {isVariantSpecVisible(activeVariant, 'printType') && (
                             <div>
-                              <div className="text-[10px] text-[#78716C]">
+                              <div className="text-[13px] text-[#78716C] leading-snug">
                                 {productPage.specLabels.printType}
                               </div>
-                              <div className="text-[11.5px] font-bold text-[#1C1917]">
+                              <div className="text-[15px] font-bold text-[#1C1917] leading-snug">
                                 {activeVariant.specs.printType}
                               </div>
                             </div>
                           )}
                           {isVariantSpecVisible(activeVariant, 'minOrder') && (
                             <div>
-                              <div className="text-[10px] text-[#78716C]">
+                              <div className="text-[13px] text-[#78716C] leading-snug">
                                 {productPage.specLabels.minOrder}
                               </div>
-                              <div className="text-[11.5px] font-extrabold text-[#1C1917] tabular-nums">
+                              <div className="text-[15px] font-extrabold text-[#1C1917] tabular-nums leading-snug">
                                 {activeVariant.specs.minOrder}
                               </div>
                             </div>
                           )}
                           {isVariantSpecVisible(activeVariant, 'jointType') && (
                             <div
-                              className={`col-span-2 flex items-center justify-between ${
-                                hasVisibleGridSpecs ? 'pt-1.5 border-t border-[#F5F2EB]' : ''
+                              className={`col-span-2 flex items-center justify-between gap-2 ${
+                                hasVisibleGridSpecs ? 'pt-2 border-t border-[#F5F2EB]' : ''
                               }`}
                             >
-                              <span className="text-[10px] text-[#78716C]">
+                              <span className="text-[13px] text-[#78716C] shrink-0">
                                 {productPage.specLabels.jointType}
                               </span>
-                              <span className="text-[11.5px] font-extrabold text-[#1C1917]">
+                              <span className="text-[15px] font-extrabold text-[#1C1917] truncate">
                                 {activeVariant.specs.jointType}
                               </span>
                             </div>
@@ -816,76 +774,32 @@ export const PrintCatalogBook: React.FC<PrintCatalogBookProps> = ({
                       </div>
                     )}
 
-                    {enabledMessengers.length > 0 && (
-                      <div className="pt-0.5">
-                        <div className="bg-[#FAF5EB] border border-[#D8CFC0] rounded-2xl p-1.5 flex items-center justify-between gap-1.5">
-                          <div className="flex items-center gap-1 px-2 py-1 text-[#92400E] text-[11px] font-extrabold whitespace-nowrap shrink-0">
-                            <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-                            <span>{productPage.consultButtonText}:</span>
-                          </div>
-                          <div className="flex items-center gap-1.5 flex-1">
-                            {enabledMessengers.map((m) => (
-                              <a
-                                key={m.id}
-                                href={m.href}
-                                target="_blank"
-                                rel="noreferrer"
-                                className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-extrabold text-white text-center flex items-center justify-center gap-1 whitespace-nowrap ${m.bgClass}`}
-                              >
-                                <MessageCircle className="w-3 h-3 shrink-0" />
-                                <span>{m.label}</span>
-                              </a>
-                            ))}
-                          </div>
+                  </div>
+
+                  {enabledMessengers.length > 0 && (
+                    <div className="px-5 pt-2 shrink-0">
+                      <div className="bg-[#FAF5EB] border border-[#D8CFC0] rounded-2xl p-2 flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 px-2 py-1 text-[#92400E] text-[14px] font-extrabold whitespace-nowrap shrink-0">
+                          <MessageCircle className="w-4 h-4 shrink-0" />
+                          <span>{productPage.consultButtonText}:</span>
+                        </div>
+                        <div className="flex items-center gap-2 flex-1">
+                          {enabledMessengers.map((m) => (
+                            <a
+                              key={m.id}
+                              href={m.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`flex-1 min-h-[38px] py-2 px-2.5 rounded-xl text-[14.5px] font-extrabold text-white text-center flex items-center justify-center gap-1.5 whitespace-nowrap ${m.bgClass}`}
+                            >
+                              <MessageCircle className="w-4 h-4 shrink-0" />
+                              <span>{m.label}</span>
+                            </a>
+                          ))}
                         </div>
                       </div>
-                    )}
-
-                    <div className="grid grid-cols-4 gap-1.5">
-                      <a
-                        href={specModalHref}
-                        className="py-2.5 px-2 bg-white border border-[#92400E]/40 rounded-2xl text-[11px] font-bold text-[#92400E] flex items-center justify-center gap-1 whitespace-nowrap"
-                      >
-                        <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" />
-                        <span>{productPage.fullTableButtonText}</span>
-                      </a>
-                      <a
-                        href={specModalHref}
-                        className="py-2.5 px-2 bg-white border border-[#92400E]/40 rounded-2xl text-[11px] font-bold text-[#92400E] flex items-center justify-center gap-1 whitespace-nowrap"
-                      >
-                        <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-                        <span>{productPage.specsButtonText}</span>
-                      </a>
-                      {prev ? (
-                        <a
-                          href={hrefFor(`#/p/${prev.id}`)}
-                          className="py-2.5 px-2 bg-white border border-[#92400E]/40 rounded-2xl text-[11px] font-bold text-[#92400E] flex items-center justify-center gap-0.5 whitespace-nowrap"
-                        >
-                          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-                          <span>{productPage.prevButtonText}</span>
-                        </a>
-                      ) : (
-                        <span className="py-2.5 px-2 bg-[#F5F2EB] border border-[#E5DEC9] rounded-2xl text-[11px] font-bold text-[#A8A29E] flex items-center justify-center gap-0.5 whitespace-nowrap">
-                          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-                          <span>{productPage.prevButtonText}</span>
-                        </span>
-                      )}
-                      {next ? (
-                        <a
-                          href={hrefFor(`#/p/${next.id}`)}
-                          className="py-2.5 px-2 bg-white border border-[#92400E]/40 rounded-2xl text-[11px] font-bold text-[#92400E] flex items-center justify-center gap-0.5 whitespace-nowrap"
-                        >
-                          <span>{productPage.nextButtonText}</span>
-                          <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
-                        </a>
-                      ) : (
-                        <span className="py-2.5 px-2 bg-[#F5F2EB] border border-[#E5DEC9] rounded-2xl text-[11px] font-bold text-[#A8A29E] flex items-center justify-center gap-0.5 whitespace-nowrap">
-                          <span>{productPage.nextButtonText}</span>
-                          <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
-                        </span>
-                      )}
                     </div>
-                  </div>
+                  )}
                 </section>
               );
             })()}

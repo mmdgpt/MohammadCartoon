@@ -13,10 +13,7 @@ import {
   Award,
   MapPin,
   FileSpreadsheet,
-  SlidersHorizontal,
   MessageCircle,
-  Layers,
-  Image as ImageIcon,
 } from 'lucide-react';
 import {
   CatalogProduct,
@@ -30,7 +27,6 @@ import {
   hasAnyVisibleVariantSpec,
   isVariantSpecVisible,
   getGroupById,
-  getAdjacentProducts,
   normalizeWhatsappNumber,
   toPersianDigits,
 } from '../data/catalogData';
@@ -39,7 +35,7 @@ import {
   getDefaultCatalogState,
 } from '../data/catalogStore';
 import { BrandEmblem } from './CatalogModals';
-import { ProductDiagram, ZoomableImage } from './ProductDiagram';
+import { ZoomableImage } from './ProductDiagram';
 
 interface InternalHeaderProps {
   onBack: () => void;
@@ -71,11 +67,12 @@ export const InternalCatalogHeader: React.FC<InternalHeaderProps> = ({
       <button
         type="button"
         onClick={onBack}
-        aria-label="بازگشت"
-        title="بازگشت به صفحه قبل"
-        className="w-9 h-9 rounded-xl bg-white/90 hover:bg-white border border-[#E5DEC9] flex items-center justify-center text-[#92400E] shadow-xs transition-all hover:scale-105 cursor-pointer"
+        aria-label="برگشت"
+        title="برگشت به صفحه قبل"
+        className="h-9 px-4 min-w-[92px] rounded-xl bg-white/90 hover:bg-white border border-[#E5DEC9] flex items-center justify-center gap-1.5 text-[#92400E] text-xs font-extrabold shadow-xs transition-all hover:scale-105 cursor-pointer whitespace-nowrap"
       >
-        <CornerUpLeft className="w-4 h-4" />
+        <span>برگشت</span>
+        <CornerUpLeft className="w-4 h-4 shrink-0" />
       </button>
     </div>
   );
@@ -124,7 +121,7 @@ export const CoverPage: React.FC<CoverPageProps> = ({
       <div className="my-auto space-y-4 pt-2">
         <div className="text-center space-y-1.5 px-2">
           <h2
-            className="text-xl sm:text-2xl font-black text-[#1C1917] leading-snug pb-0 pl-[1px] mb-[45px]"
+            className="text-[26px] sm:text-[31px] font-black text-[#1C1917] leading-snug pb-0 pl-[1px] mb-[24px]"
             style={{ textWrap: 'balance' }}
           >
             {cover.heroTitle}
@@ -139,7 +136,7 @@ export const CoverPage: React.FC<CoverPageProps> = ({
             containerClassName="w-full h-full"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FAF8F3]/90 via-transparent to-transparent" />
-          <div className="pointer-events-none absolute bottom-2.5 right-3 left-3 flex items-center justify-between text-[11px] font-semibold text-[#78350F]">
+          <div className="pointer-events-none absolute bottom-2.5 right-3 left-3 flex items-center justify-between text-[14.5px] font-semibold text-[#78350F]">
             <span className="bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-[#E5DEC9]">
               {cover.badgeRight}
             </span>
@@ -157,7 +154,7 @@ export const CoverPage: React.FC<CoverPageProps> = ({
               return (
                 <div
                   key={idx}
-                  className="flex items-center gap-2 bg-white/90 border border-[#E5DEC9] rounded-xl px-3 py-2.5 text-xs font-semibold text-[#292524]"
+                  className="flex items-center gap-2 bg-white/90 border border-[#E5DEC9] rounded-xl px-3 py-2.5 text-[15.5px] font-semibold text-[#292524]"
                 >
                   <IconComp className="w-4 h-4 text-[#B45309] shrink-0" />
                   <span className="truncate">{featText}</span>
@@ -175,7 +172,7 @@ export const CoverPage: React.FC<CoverPageProps> = ({
               e.preventDefault();
               onNavigate('#/menu');
             }}
-            className="w-full relative flex items-center justify-center py-3.5 px-6 mt-[40px] bg-gradient-to-l from-[#B45309] via-[#C25E0E] to-[#92400E] hover:from-[#92400E] hover:to-[#78350F] text-white font-extrabold text-base rounded-full shadow-[0_10px_25px_rgba(180,83,9,0.28)] transition-all hover:scale-[1.01] cursor-pointer group"
+            className="w-full relative flex items-center justify-center py-3.5 px-6 mt-[24px] bg-gradient-to-l from-[#B45309] via-[#C25E0E] to-[#92400E] hover:from-[#92400E] hover:to-[#78350F] text-white font-extrabold text-[21px] rounded-full shadow-[0_10px_25px_rgba(180,83,9,0.28)] transition-all hover:scale-[1.01] cursor-pointer group"
           >
             <span>{cover.startButtonText}</span>
             <span className="absolute left-2 w-9 h-9 rounded-full bg-[#1C1917]/20 flex items-center justify-center transition-transform group-hover:-translate-x-1">
@@ -190,7 +187,7 @@ export const CoverPage: React.FC<CoverPageProps> = ({
                 e.preventDefault();
                 onNavigate('#/about');
               }}
-              className="flex items-center justify-center gap-2 py-3 px-4 mt-[80px] bg-white hover:bg-[#FFFBEB] border border-[#E2D8C5] hover:border-[#D97706] rounded-2xl text-xs font-bold text-[#1C1917] transition-all cursor-pointer"
+              className="flex items-center justify-center gap-2 py-3 px-4 mt-[42px] bg-white hover:bg-[#FFFBEB] border border-[#E2D8C5] hover:border-[#D97706] rounded-2xl text-[15.5px] font-bold text-[#1C1917] transition-all cursor-pointer"
             >
               <Building2 className="w-4 h-4 text-[#B45309]" />
               <span>{cover.aboutButtonText}</span>
@@ -201,7 +198,7 @@ export const CoverPage: React.FC<CoverPageProps> = ({
                 e.preventDefault();
                 onNavigate('#/contact');
               }}
-              className="flex items-center justify-center gap-2 py-3 px-4 mt-[80px] bg-white hover:bg-[#FFFBEB] border border-[#E2D8C5] hover:border-[#D97706] rounded-2xl text-xs font-bold text-[#1C1917] transition-all cursor-pointer"
+              className="flex items-center justify-center gap-2 py-3 px-4 mt-[42px] bg-white hover:bg-[#FFFBEB] border border-[#E2D8C5] hover:border-[#D97706] rounded-2xl text-[15.5px] font-bold text-[#1C1917] transition-all cursor-pointer"
             >
               <Phone className="w-4 h-4 text-[#B45309]" />
               <span>{cover.contactButtonText}</span>
@@ -212,7 +209,7 @@ export const CoverPage: React.FC<CoverPageProps> = ({
 
       {/* Footer Copyright */}
       <div className="pt-2 text-center space-y-1 shrink-0">
-        <p className="text-[11px] text-[#78716C]">{cover.copyrightText}</p>
+        <p className="text-[14px] text-[#78716C]">{cover.copyrightText}</p>
       </div>
     </div>
   );
@@ -262,7 +259,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({
                 <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center">
                   <Building2 className="w-5 h-5" />
                 </div>
-                <div className="text-base font-extrabold text-[#1C1917] group-hover:text-[#92400E]">
+                <div className="text-[21px] font-extrabold text-[#1C1917] group-hover:text-[#92400E]">
                   {menu.aboutLabel}
                 </div>
               </div>
@@ -283,7 +280,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({
                 <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center">
                   <LayoutGrid className="w-5 h-5" />
                 </div>
-                <div className="text-base font-extrabold text-[#1C1917] group-hover:text-[#92400E]">
+                <div className="text-[21px] font-extrabold text-[#1C1917] group-hover:text-[#92400E]">
                   {menu.productsLabel}
                 </div>
               </div>
@@ -322,7 +319,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({
                 <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center">
                   <Phone className="w-5 h-5" />
                 </div>
-                <div className="text-base font-extrabold text-[#1C1917] group-hover:text-[#92400E]">
+                <div className="text-[21px] font-extrabold text-[#1C1917] group-hover:text-[#92400E]">
                   {menu.contactLabel}
                 </div>
               </div>
@@ -491,10 +488,10 @@ export const GroupDetailPage: React.FC<GroupDetailPageProps> = ({
                   e.preventDefault();
                   onNavigate(`#/p/${product.id}`);
                 }}
-                className="flex flex-col bg-white hover:bg-[#FFFDF9] border border-[#E5DEC9] hover:border-[#D97706] rounded-2xl overflow-hidden shadow-[0_4px_14px_rgba(28,25,23,0.04)] transition-all hover:-translate-y-0.5 group cursor-pointer"
+                className="h-[148px] flex flex-col bg-white hover:bg-[#FFFDF9] border border-[#E5DEC9] hover:border-[#D97706] rounded-2xl overflow-hidden shadow-[0_4px_14px_rgba(28,25,23,0.04)] transition-all hover:-translate-y-0.5 group cursor-pointer"
               >
-                <div className="p-1.5 pb-0">
-                  <div className="h-19 w-full rounded-xl overflow-hidden bg-[#F5EFE6] border border-[#EDE6D6] group-hover:border-[#D97706]/50 transition-colors">
+                <div className="p-1.5 pb-0 shrink-0">
+                  <div className="h-[88px] w-full rounded-xl overflow-hidden bg-[#F5EFE6] border border-[#EDE6D6] group-hover:border-[#D97706]/50 transition-colors">
                     <img
                       src={cardMedia.image}
                       alt={product.name}
@@ -504,14 +501,14 @@ export const GroupDetailPage: React.FC<GroupDetailPageProps> = ({
                   </div>
                 </div>
 
-              <div className="px-2.5 py-1.5 flex-1 flex flex-col justify-between text-right">
+              <div className="px-2.5 py-1 flex-1 flex flex-col justify-between text-right">
                 <div>
-                  <h3 className="text-[14.5px] font-extrabold text-[#1C1917] group-hover:text-[#92400E] transition-colors leading-snug truncate">
+                  <h3 className="text-[19px] font-extrabold text-[#1C1917] group-hover:text-[#92400E] transition-colors leading-tight truncate">
                     {product.name}
                   </h3>
                 </div>
 
-                <div className="pt-1 flex items-center justify-between text-[10px] font-bold text-[#92400E]">
+                <div className="pt-0.5 flex items-center justify-between text-[10px] font-bold text-[#92400E]">
                   <span>{toPersianDigits(visibleVariants.length)} تیپ</span>
                   <span className="font-mono-tech text-[10px] text-[#78716C]">
                     {product.technicalCode.split(' ')[0]}
@@ -532,13 +529,10 @@ export const GroupDetailPage: React.FC<GroupDetailPageProps> = ({
         >
           <button
             type="button"
-            disabled={!prevEntry}
-            onClick={() => prevEntry && onNavigate(prevEntry.routeHash)}
-            className={`flex-1 h-[40px] min-w-0 rounded-xl border border-[#92400E] bg-[#92400E] text-white text-center font-bold flex items-center justify-center gap-1.5 transition-colors ${
-              prevEntry
-                ? 'hover:bg-[#78350F] cursor-pointer shadow-2xs'
-                : 'cursor-not-allowed'
-            }`}
+            onClick={() =>
+              onNavigate(prevEntry ? prevEntry.routeHash : '#/groups/1')
+            }
+            className="flex-1 h-[40px] min-w-0 rounded-xl border border-[#92400E] bg-[#92400E] hover:bg-[#78350F] text-white text-center font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
           >
             <ChevronRight className="w-4 h-4 shrink-0" />
             <span className="text-[18px]">قبلی</span>
@@ -593,13 +587,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   const [selectedVariantId, setSelectedVariantId] = useState(
     visibleVariants[0]?.id || product.variants[0]?.id || ''
   );
-  const [visualMode, setVisualMode] = useState<'diagram' | 'photo'>('photo');
 
   const activeVariant =
     visibleVariants.find((v) => v.id === selectedVariantId) || visibleVariants[0];
   const activeMedia = getVariantEffectiveMedia(product, activeVariant);
 
-  const { prev, next } = getAdjacentProducts(product.id, catalogState.products);
   const { productPage, contactPage } = catalogState.elements;
 
   const groupPageRoute = getProductGroupPageRoute(
@@ -633,85 +625,60 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       />
 
       <div className="px-5 space-y-2 flex-1">
-        {/* Top Product Showcase Box (320px tall card, 422x250 schematic/photo frame) */}
-        <div className="bg-white p-2.5 rounded-3xl border border-[#E5DEC9] shadow-xs h-[320px] flex flex-col justify-between">
-          <div className="flex items-center justify-between px-1 shrink-0">
-            <span className="text-[11px] font-mono-tech font-semibold text-[#92400E]">
-              {product.technicalCode}
-            </span>
-            <div className="flex items-center gap-1 bg-[#F5F2EB] p-1 rounded-xl border border-[#E5DEC9]">
-              <button
-                type="button"
-                onClick={() => setVisualMode('photo')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
-                  visualMode === 'photo'
-                    ? 'bg-[#92400E] text-white'
-                    : 'text-[#57534E] hover:text-[#1C1917]'
-                }`}
-              >
-                <ImageIcon className="w-3 h-3" />
-                <span>{productPage.photoTabLabel}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setVisualMode('diagram')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
-                  visualMode === 'diagram'
-                    ? 'bg-[#92400E] text-white'
-                    : 'text-[#57534E] hover:text-[#1C1917]'
-                }`}
-              >
-                <Layers className="w-3 h-3" />
-                <span>{productPage.diagramTabLabel}</span>
-              </button>
-            </div>
-          </div>
-
-          {visualMode === 'diagram' ? (
-            <ProductDiagram
-              diagramType={product.diagramType}
-              customImage={activeMedia.schematicImage}
-              className="w-[422px] max-w-full h-[250px] mx-auto shrink-0"
+        {/* Top Product Showcase Box (200px sample image frame) */}
+        <div className="bg-white p-2.5 rounded-3xl border border-[#E5DEC9] shadow-xs">
+          <div className="w-[422px] max-w-full h-[200px] mx-auto shrink-0 rounded-2xl overflow-hidden bg-[#F5EFE6]">
+            <ZoomableImage
+              src={activeMedia.image}
+              alt={activeVariant ? `${product.name} - ${activeVariant.label}` : product.name}
+              containerClassName="w-full h-full"
             />
-          ) : (
-            <div className="w-[422px] max-w-full h-[250px] mx-auto shrink-0 rounded-2xl overflow-hidden bg-[#F5EFE6]">
-              <ZoomableImage
-                src={activeMedia.image}
-                alt={activeVariant ? `${product.name} - ${activeVariant.label}` : product.name}
-                containerClassName="w-full h-full"
-              />
-            </div>
-          )}
+          </div>
         </div>
 
-        {/* Category Breadcrumb & Product Title */}
-        <div className="space-y-0.5">
-          <div className="flex items-center justify-start gap-2 text-xs">
-            <a
-              href={groupPageRoute}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(groupPageRoute);
-              }}
-              className="text-[#92400E] font-bold hover:underline"
-            >
-              {product.groupTitle}
-            </a>
-            <span className="text-[#A8A29E]" aria-hidden="true">
-              ·
-            </span>
-            <span className="text-[#57534E] text-[11px]">{product.badgeText}</span>
+        {/* Category Breadcrumb, Product Title & Full Table Button */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="space-y-0.5 min-w-0 flex-1">
+            <div className="flex items-center justify-start gap-2 text-xs">
+              <a
+                href={groupPageRoute}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(groupPageRoute);
+                }}
+                className="text-[#92400E] font-bold hover:underline truncate"
+              >
+                {product.groupTitle}
+              </a>
+              <span className="text-[#A8A29E] shrink-0" aria-hidden="true">
+                ·
+              </span>
+              <span className="text-[#57534E] text-[11px] truncate">
+                {product.badgeText}
+              </span>
+            </div>
+
+            <h2 className="text-base sm:text-lg font-black text-[#1C1917] leading-snug truncate">
+              {product.name}
+            </h2>
           </div>
 
-          <h2 className="text-base sm:text-lg font-black text-[#1C1917] leading-snug">
-            {product.name}
-          </h2>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => onOpenFullTable(product)}
+              className="py-2 px-3 bg-white hover:bg-[#FFFBEB] border border-[#92400E]/40 rounded-xl text-[11.5px] font-bold text-[#92400E] flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shadow-2xs"
+            >
+              <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" />
+              <span>{productPage.fullTableButtonText}</span>
+            </button>
+          </div>
         </div>
 
-        {/* Variant Selector Buttons (2x2 grid) */}
+        {/* Variant Selector Buttons (2x2 grid — 30% larger typography) */}
         {visibleVariants.length > 0 && activeVariant && (
-          <div className="space-y-1">
-            <p className="text-[11px] font-semibold text-[#57534E]">
+          <div className="space-y-1.5">
+            <p className="text-[12.5px] font-semibold text-[#57534E]">
               {product.variantPromptLabel} :
             </p>
             <div className="grid grid-cols-2 gap-1.5">
@@ -724,18 +691,18 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     key={variant.id}
                     type="button"
                     onClick={() => setSelectedVariantId(variant.id)}
-                    className={`py-1.5 px-2.5 rounded-2xl border text-right transition-all cursor-pointer ${
+                    className={`py-2 px-2.5 rounded-2xl border text-right transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-[#92400E] border-[#92400E] text-white shadow-sm'
                         : 'bg-white border-[#E2D8C5] text-[#1C1917] hover:border-[#B45309]'
                     }`}
                   >
-                    <div className="text-[11.5px] font-extrabold whitespace-nowrap truncate">
+                    <div className="text-[15px] font-extrabold leading-snug whitespace-nowrap truncate">
                       {variant.label}
                     </div>
                     {showSubLabel && (
                       <div
-                        className={`text-[10px] whitespace-nowrap truncate ${
+                        className={`text-[13px] leading-snug whitespace-nowrap truncate ${
                           isSelected ? 'text-[#FEF3C7]' : 'text-[#78716C]'
                         }`}
                       >
@@ -749,80 +716,80 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </div>
         )}
 
-        {/* Specification Box with top accent bar */}
+        {/* Specification Box with top accent bar (30% larger typography) */}
         {activeVariant && showSpecCard && (
-          <div className="bg-white rounded-3xl border border-[#E5DEC9] border-t-4 border-t-[#B45309] px-3 py-2.5 shadow-2xs">
-            <div className="grid grid-cols-2 gap-y-1.5 gap-x-3 text-right">
+          <div className="bg-white rounded-3xl border border-[#E5DEC9] border-t-4 border-t-[#B45309] px-3.5 py-2.5 shadow-2xs">
+            <div className="grid grid-cols-2 gap-y-2 gap-x-3 text-right">
               {isVariantSpecVisible(activeVariant, 'grammage') && (
                 <div>
-                  <div className="text-[10px] text-[#78716C]">
+                  <div className="text-[13px] text-[#78716C] leading-snug">
                     {productPage.specLabels.grammage}
                   </div>
-                  <div className="text-[11.5px] font-extrabold text-[#1C1917] tabular-nums">
+                  <div className="text-[15px] font-extrabold text-[#1C1917] tabular-nums leading-snug">
                     {activeVariant.specs.grammage}
                   </div>
                 </div>
               )}
               {isVariantSpecVisible(activeVariant, 'thickness') && (
                 <div>
-                  <div className="text-[10px] text-[#78716C]">
+                  <div className="text-[13px] text-[#78716C] leading-snug">
                     {productPage.specLabels.thickness}
                   </div>
-                  <div className="text-[11.5px] font-extrabold text-[#1C1917] tabular-nums">
+                  <div className="text-[15px] font-extrabold text-[#1C1917] tabular-nums leading-snug">
                     {activeVariant.specs.thickness}
                   </div>
                 </div>
               )}
               {isVariantSpecVisible(activeVariant, 'weightCapacity') && (
                 <div>
-                  <div className="text-[10px] text-[#78716C]">
+                  <div className="text-[13px] text-[#78716C] leading-snug">
                     {productPage.specLabels.weightCapacity}
                   </div>
-                  <div className="text-[11.5px] font-extrabold text-[#92400E] tabular-nums">
+                  <div className="text-[15px] font-extrabold text-[#92400E] tabular-nums leading-snug">
                     {activeVariant.specs.weightCapacity}
                   </div>
                 </div>
               )}
               {isVariantSpecVisible(activeVariant, 'dimensions') && (
                 <div>
-                  <div className="text-[10px] text-[#78716C]">
+                  <div className="text-[13px] text-[#78716C] leading-snug">
                     {productPage.specLabels.dimensions}
                   </div>
-                  <div className="text-[11.5px] font-extrabold text-[#1C1917] tabular-nums">
+                  <div className="text-[15px] font-extrabold text-[#1C1917] tabular-nums leading-snug">
                     {activeVariant.specs.dimensions}
                   </div>
                 </div>
               )}
               {isVariantSpecVisible(activeVariant, 'printType') && (
                 <div>
-                  <div className="text-[10px] text-[#78716C]">
+                  <div className="text-[13px] text-[#78716C] leading-snug">
                     {productPage.specLabels.printType}
                   </div>
-                  <div className="text-[11.5px] font-bold text-[#1C1917]">
+                  <div className="text-[15px] font-bold text-[#1C1917] leading-snug">
                     {activeVariant.specs.printType}
                   </div>
                 </div>
               )}
               {isVariantSpecVisible(activeVariant, 'minOrder') && (
                 <div>
-                  <div className="text-[10px] text-[#78716C]">
+                  <div className="text-[13px] text-[#78716C] leading-snug">
                     {productPage.specLabels.minOrder}
                   </div>
-                  <div className="text-[11.5px] font-extrabold text-[#1C1917] tabular-nums">
+                  <div className="text-[15px] font-extrabold text-[#1C1917] tabular-nums leading-snug">
                     {activeVariant.specs.minOrder}
                   </div>
                 </div>
               )}
               {isVariantSpecVisible(activeVariant, 'jointType') && (
                 <div
-                  className={`col-span-2 flex items-center justify-between ${
-                    hasVisibleGridSpecs ? 'pt-1.5 border-t border-[#F5F2EB]' : ''
+                  className={`col-span-2 flex items-center justify-between gap-2 ${
+                    hasVisibleGridSpecs ? 'pt-2 border-t border-[#F5F2EB]' : ''
                   }`}
                 >
-                  <span className="text-[10px] text-[#78716C]">
+                  <span className="text-[13px] text-[#78716C] shrink-0">
                     {productPage.specLabels.jointType}
                   </span>
-                  <span className="text-[11.5px] font-extrabold text-[#1C1917]">
+                  <span className="text-[15px] font-extrabold text-[#1C1917] truncate">
                     {activeVariant.specs.jointType}
                   </span>
                 </div>
@@ -834,92 +801,43 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         {/* End scrollable/flexible product info section */}
       </div>
 
-      {/* Bottom Thumb-Zone Action Bars (consultation + table/specs/prev/next) */}
-      <div className="px-5 pt-2 space-y-2 shrink-0">
-        {/* Action Button Row 1: درخواست مشاوره در پیام‌رسان‌های فعال (واتساپ، ایتا، روبیکا) */}
-        {enabledMessengers.length > 0 && (
-          <div>
-            <div className="bg-[#FAF5EB] border border-[#D8CFC0] rounded-2xl p-1.5 flex items-center justify-between gap-1.5 shadow-2xs">
-              <div className="flex items-center gap-1 px-2 py-1 text-[#92400E] text-[11px] font-extrabold whitespace-nowrap shrink-0">
-                <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-                <span>{productPage.consultButtonText}:</span>
-              </div>
-              <div className="flex items-center gap-1.5 flex-1">
-                {enabledMessengers.map((m) => (
-                  <a
-                    key={m.id}
-                    href={m.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => {
-                      if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard
-                          .writeText(
-                            `${m.messageText}\nشماره تماس پشتیبانی: ${m.phoneLocal}`
-                          )
-                          .catch(() => {});
-                      }
-                    }}
-                    title={`${productPage.consultButtonText} در ${m.label} (${toPersianDigits(
-                      m.phoneLocal
-                    )})`}
-                    className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-extrabold text-white text-center flex items-center justify-center gap-1 shadow-2xs transition-all cursor-pointer whitespace-nowrap ${m.bgClass}`}
-                  >
-                    <MessageCircle className="w-3 h-3 shrink-0" />
-                    <span>{m.label}</span>
-                  </a>
-                ))}
-              </div>
+      {/* Bottom Consultation Action Bar (30% larger buttons) */}
+      {enabledMessengers.length > 0 && (
+        <div className="px-5 pt-2 shrink-0">
+          <div className="bg-[#FAF5EB] border border-[#D8CFC0] rounded-2xl p-2 flex items-center justify-between gap-2 shadow-2xs">
+            <div className="flex items-center gap-1.5 px-2 py-1 text-[#92400E] text-[14px] font-extrabold whitespace-nowrap shrink-0">
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <span>{productPage.consultButtonText}:</span>
+            </div>
+            <div className="flex items-center gap-2 flex-1">
+              {enabledMessengers.map((m) => (
+                <a
+                  key={m.id}
+                  href={m.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                      navigator.clipboard
+                        .writeText(
+                          `${m.messageText}\nشماره تماس پشتیبانی: ${m.phoneLocal}`
+                        )
+                        .catch(() => {});
+                    }
+                  }}
+                  title={`${productPage.consultButtonText} در ${m.label} (${toPersianDigits(
+                    m.phoneLocal
+                  )})`}
+                  className={`flex-1 min-h-[38px] py-2 px-2.5 rounded-xl text-[14.5px] font-extrabold text-white text-center flex items-center justify-center gap-1.5 shadow-2xs transition-all cursor-pointer whitespace-nowrap ${m.bgClass}`}
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>{m.label}</span>
+                </a>
+              ))}
             </div>
           </div>
-        )}
-
-        {/* Action Buttons Row 2: جدول کامل + مشخصات + قبلی + بعدی */}
-        <div className="grid grid-cols-4 gap-1.5">
-          <button
-            type="button"
-            onClick={() => onOpenFullTable(product)}
-            className="py-2.5 px-2 bg-white hover:bg-[#FFFBEB] border border-[#92400E]/40 rounded-2xl text-[11px] font-bold text-[#92400E] flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" />
-            <span>{productPage.fullTableButtonText}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onOpenSpecsModal(product)}
-            className="py-2.5 px-2 bg-white hover:bg-[#FFFBEB] border border-[#92400E]/40 rounded-2xl text-[11px] font-bold text-[#92400E] flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-            <span>{productPage.specsButtonText}</span>
-          </button>
-          <button
-            type="button"
-            disabled={!prev}
-            onClick={() => prev && onNavigate(`#/p/${prev.id}`)}
-            className={`py-2.5 px-2 rounded-2xl border text-[11px] font-bold flex items-center justify-center gap-0.5 transition-colors whitespace-nowrap ${
-              prev
-                ? 'bg-white hover:bg-[#FFFBEB] border-[#92400E]/40 text-[#92400E] cursor-pointer'
-                : 'bg-[#F5F2EB] border-[#E5DEC9] text-[#A8A29E] cursor-not-allowed'
-            }`}
-          >
-            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-            <span>{productPage.prevButtonText}</span>
-          </button>
-          <button
-            type="button"
-            disabled={!next}
-            onClick={() => next && onNavigate(`#/p/${next.id}`)}
-            className={`py-2.5 px-2 rounded-2xl border text-[11px] font-bold flex items-center justify-center gap-0.5 transition-colors whitespace-nowrap ${
-              next
-                ? 'bg-white hover:bg-[#FFFBEB] border-[#92400E]/40 text-[#92400E] cursor-pointer'
-                : 'bg-[#F5F2EB] border-[#E5DEC9] text-[#A8A29E] cursor-not-allowed'
-            }`}
-          >
-            <span>{productPage.nextButtonText}</span>
-            <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
-          </button>
         </div>
-      </div>
+      )}
     </div>
   );
 };
